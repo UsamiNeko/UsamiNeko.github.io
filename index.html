@@ -45,6 +45,21 @@
     
 <link rel="stylesheet" href="https://npm.webcache.cn/@reimujs/aos@0.1.2/dist/aos.css" integrity="sha384-GMRP93c6Hkz9JVKGAuRR3nTS7M07RwPgTFenXiosjq2VbVgvdDNcz1g6Mkj8AONa" crossorigin="anonymous">
 
+    <style>
+/* 块级公式容器 */
+.katex-display { position: relative; }
+/* 宽度限制仅作用于块级公式，不干扰行内公式 */
+.katex-display > .katex { width: calc(100% - 2px); }
+/* 公式内无多余内边距 */
+.katex-html { padding: 0 !important; }
+/* 带标签的公式不用 flex 布局，避免被等号切分的多个 .base 散开 */
+.katex-html:has(span.tag) { display: block !important; }
+/* 标签用绝对定位放在右侧 */
+.katex-display>.katex>.katex-html>.tag { position: absolute !important; right: 0; float: none !important; margin-left: 0 !important; }
+/* 公式基线上居中 */
+.katex-html .base { margin: 0 auto; }
+</style>
+
 <meta name="generator" content="Hexo 8.1.2"></head>
 
   <body>
@@ -156,7 +171,7 @@
 <div class="sidebar-state">
   <div class="sidebar-state-article">
     <div>文章</div>
-    <div class="sidebar-state-number">3</div>
+    <div class="sidebar-state-number">4</div>
   </div>
   <div class="sidebar-state-category">
     <div>分类</div>
@@ -245,6 +260,9 @@
               <a href="/2026/06/14/hello-world/" title="Hello World">Hello World</a>
             </li>
             <li>
+              <a href="/2026/05/31/Basics%20in%20conformal%20field%20theory/" title="CFT 基础~Basics in conformal field theory">CFT 基础~Basics in conformal field theory</a>
+            </li>
+            <li>
               <a href="/2026/05/31/Conformal%20Invariance/" title="共形变换~Conformal transformation">共形变换~Conformal transformation</a>
             </li>
             <li>
@@ -263,7 +281,7 @@
   <div class="post-wrap left" data-aos="fade-up">
       <a class="post-link" href="/2026/06/14/hello-world/" aria-label="Hello World" title="Hello World"></a>
     <div class="post-cover left">
-          <img data-src="/images/my-banner.webp" data-sizes="auto" alt="Hello World" class="lazyload">
+          <img data-src="/covers/e81945ce88a60fe9034a8e9487c898e9.jpeg" data-sizes="auto" alt="Hello World" class="lazyload">
     </div>
     <div class="post-info">
       <div class="post-meta">
@@ -286,9 +304,35 @@ More info: Writing
 </div>
       <div class="post-wrapper">
   <div class="post-wrap right" data-aos="fade-up">
-      <a class="post-link" href="/2026/05/31/Conformal%20Invariance/" aria-label="共形变换~Conformal transformation" title="共形变换~Conformal transformation"></a>
+      <a class="post-link" href="/2026/05/31/Basics%20in%20conformal%20field%20theory/" aria-label="CFT 基础~Basics in conformal field theory" title="CFT 基础~Basics in conformal field theory"></a>
     <div class="post-cover right">
-          <img data-src="/images/my-banner.webp" data-sizes="auto" alt="共形变换~Conformal transformation" class="lazyload">
+          <img data-src="/covers/6ea156268445ac3d76ef3e456dcfbe1a.jpeg" data-sizes="auto" alt="CFT 基础~Basics in conformal field theory" class="lazyload">
+    </div>
+    <div class="post-info">
+      <div class="post-meta">
+        <span><span class="icon-calendar"></span>2026-05-31</span>
+        <span><span class="icon-pencil"></span>18.6k 字</span>
+        <span><span class="icon-clock"></span>98 分钟</span>
+      </div>
+      <h2 class="post-title">CFT 基础~Basics in conformal field theory</h2>
+      <article class="post-article">
+           CFT 基础~Basics in conformal field theory
+共形场论（CFT）是在共形变换下不变的量子场论。这一基本性质对理论的动力学和结构施加了强大的约束——尤其在二维情形，共形对称性是无穷维的。本章探讨这些约束如何体现并显著加深我们对 2d 系统的理解。
+
+本章路线图
+
+3.1 节：回顾 Noether 定理和 Ward-Takahashi 恒等式——从经典守恒流到量子关联函数的约束
+3.2 节：定义准初级场和初级场，并导出其 2-点和 3-点关联函数的严格形式
+3.3 节：建立共形 Ward-Takahashi 恒等式，引出能动张量 T(z)T(z)T(z) 的 O
+      </article>
+    </div>
+  </div>
+</div>
+      <div class="post-wrapper">
+  <div class="post-wrap left" data-aos="fade-up">
+      <a class="post-link" href="/2026/05/31/Conformal%20Invariance/" aria-label="共形变换~Conformal transformation" title="共形变换~Conformal transformation"></a>
+    <div class="post-cover left">
+          <img data-src="/covers/眼镜.png" data-sizes="auto" alt="共形变换~Conformal transformation" class="lazyload">
     </div>
     <div class="post-info">
       <div class="post-meta">
@@ -306,9 +350,9 @@ More info: Writing
   </div>
 </div>
       <div class="post-wrapper">
-  <div class="post-wrap left" data-aos="fade-up">
+  <div class="post-wrap right" data-aos="fade-up">
       <a class="post-link" href="/2025/01/01/welcome/" aria-label="欢迎来到我的个人网站" title="欢迎来到我的个人网站"></a>
-    <div class="post-cover left">
+    <div class="post-cover right">
         <img data-src="/images/banner.webp" data-sizes="auto" alt="欢迎来到我的个人网站" class="lazyload">
     </div>
     <div class="post-info">
@@ -356,10 +400,10 @@ f(x)=1σ2πe−12(x−μσ)2f(x) = \fra
       </div>
       <div>
         <span class="icon-brush"></span>
-        7.4k
+        26k
         &nbsp;|&nbsp;
         <span class="icon-coffee"></span>
-        00:40
+        02:18
       </div>
       <div>
         <span class="icon-eye"></span>
@@ -387,7 +431,7 @@ f(x)=1σ2πe−12(x−μσ)2f(x) = \fra
 <div class="sidebar-state">
   <div class="sidebar-state-article">
     <div>文章</div>
-    <div class="sidebar-state-number">3</div>
+    <div class="sidebar-state-number">4</div>
   </div>
   <div class="sidebar-state-category">
     <div>分类</div>

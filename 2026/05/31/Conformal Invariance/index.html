@@ -25,7 +25,7 @@
 <meta property="og:description" content="共形变换~Conformal transformation 大致来说，共形变换（conformal transformation）是两个空间之间保角但不一定保长的映射。形式化地，考虑可微映射 ϕ:U→V\phi: U \to Vϕ:U→V，其中 U,VU, VU,V 分别是流形 MMM 和 M′M&#x27;M′ 的开子集。令 ggg 和 g′g&#x27;g′ 分别为 MMM 和 M′M&amp;#x">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-05-30T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-06-15T00:42:09.500Z">
+<meta property="article:modified_time" content="2026-06-15T12:21:55.148Z">
 <meta property="article:author" content="UsamiNeko">
 <meta property="article:tag" content="CFT">
 <meta property="article:tag" content="共形场论">
@@ -43,6 +43,21 @@
 
     
 <link rel="stylesheet" href="https://npm.webcache.cn/@reimujs/aos@0.1.2/dist/aos.css" integrity="sha384-GMRP93c6Hkz9JVKGAuRR3nTS7M07RwPgTFenXiosjq2VbVgvdDNcz1g6Mkj8AONa" crossorigin="anonymous">
+
+    <style>
+/* 块级公式容器 */
+.katex-display { position: relative; }
+/* 宽度限制仅作用于块级公式，不干扰行内公式 */
+.katex-display > .katex { width: calc(100% - 2px); }
+/* 公式内无多余内边距 */
+.katex-html { padding: 0 !important; }
+/* 带标签的公式不用 flex 布局，避免被等号切分的多个 .base 散开 */
+.katex-html:has(span.tag) { display: block !important; }
+/* 标签用绝对定位放在右侧 */
+.katex-display>.katex>.katex-html>.tag { position: absolute !important; right: 0; float: none !important; margin-left: 0 !important; }
+/* 公式基线上居中 */
+.katex-html .base { margin: 0 auto; }
+</style>
 
 <meta name="generator" content="Hexo 8.1.2"></head>
 
@@ -160,7 +175,7 @@
 <div class="sidebar-state">
   <div class="sidebar-state-article">
     <div>文章</div>
-    <div class="sidebar-state-number">3</div>
+    <div class="sidebar-state-number">4</div>
   </div>
   <div class="sidebar-state-category">
     <div>分类</div>
@@ -764,7 +779,7 @@ var htmlStr = '<div style="width: 100%; max-width: 1040px; margin: 0 auto; font-
         '<button class="btn-gen" style="cursor:pointer; padding: 6px 14px; font-size:0.85em; font-weight:600; background: var(--red-6, #fff7f7); color: var(--text-color, #333); border: 1px solid var(--red-4, #ffd0d0); border-radius: 4px;">一般 SL(2,C)</button>' +
     '</div>' +
 '</div>';
-(function(){ var w=document.getElementById("mobius-document.getElementById("mobius-container")"); if(w) w.innerHTML=htmlStr; })();
+(function(){ var w=document.getElementById("mobius-container"); if(w) w.innerHTML=htmlStr; })();
 setTimeout(function() {
     var canvasLeft = document.getElementById("mobius-container").querySelector(".mobiusLeftCanvas");
     var canvasRight = document.getElementById("mobius-container").querySelector(".mobiusRightCanvas");
@@ -777,108 +792,99 @@ setTimeout(function() {
     var W = 600, H = 600;
     canvasLeft.width = W * dpr; canvasLeft.height = H * dpr; ctxLeft.scale(dpr, dpr);
     canvasRight.width = W * dpr; canvasRight.height = H * dpr; ctxRight.scale(dpr, dpr);
-<pre><code>var hudFormula = document.getElementById(&quot;mobius-container&quot;).querySelector(&quot;.mobius-formula-hud&quot;);
-var hudDet = document.getElementById(&quot;mobius-container&quot;).querySelector(&quot;.mobius-det-hud&quot;);
-var sliderRa = document.getElementById(&quot;mobius-container&quot;).querySelector(&quot;.slide-ra&quot;), valRa = document.getElementById(&quot;mobius-container&quot;).querySelector(&quot;.val-ra&quot;);
-var sliderIa = document.getElementById(&quot;mobius-container&quot;).querySelector(&quot;.slide-ia&quot;), valIa = document.getElementById(&quot;mobius-container&quot;).querySelector(&quot;.val-ia&quot;);
-var sliderRb = document.getElementById(&quot;mobius-container&quot;).querySelector(&quot;.slide-rb&quot;), valRb = document.getElementById(&quot;mobius-container&quot;).querySelector(&quot;.val-rb&quot;);
-var sliderIb = document.getElementById(&quot;mobius-container&quot;).querySelector(&quot;.slide-ib&quot;), valIb = document.getElementById(&quot;mobius-container&quot;).querySelector(&quot;.val-ib&quot;);
-var sliderRc = document.getElementById(&quot;mobius-container&quot;).querySelector(&quot;.slide-rc&quot;), valRc = document.getElementById(&quot;mobius-container&quot;).querySelector(&quot;.val-rc&quot;);
-var sliderIc = document.getElementById(&quot;mobius-container&quot;).querySelector(&quot;.slide-ic&quot;), valIc = document.getElementById(&quot;mobius-container&quot;).querySelector(&quot;.val-ic&quot;);
-var sliderRd = document.getElementById(&quot;mobius-container&quot;).querySelector(&quot;.slide-rd&quot;), val_rd = document.getElementById(&quot;mobius-container&quot;).querySelector(&quot;.val-rd&quot;);
-var sliderId = document.getElementById(&quot;mobius-container&quot;).querySelector(&quot;.slide-id&quot;), valId = document.getElementById(&quot;mobius-container&quot;).querySelector(&quot;.val-id&quot;);
-
-var state = &#123; ar: 1.0, ai: 0.0, br: 0.0, bi: 0.0, cr: 0.0, ci: 0.0, dr: 1.0, di: 0.0 &#125;;
-var target = &#123; ar: 1.0, ai: 0.0, br: 0.0, bi: 0.0, cr: 0.0, ci: 0.0, dr: 1.0, di: 0.0 &#125;;
-
-var presets = &#123;
-    identity: &#123; ar: 1.0, ai: 0.0, br: 0.0, bi: 0.0, cr: 0.0, ci: 0.0, dr: 1.0, di: 0.0 &#125;,
-    translation: &#123; ar: 1.0, ai: 0.0, br: 1.0, bi: 0.5, cr: 0.0, ci: 0.0, dr: 1.0, di: 0.0 &#125;,
-    dilatation: &#123; ar: 1.2990, ai: 0.75, br: 0.0, bi: 0.0, cr: 0.0, ci: 0.0, dr: 0.5774, di: -0.3333 &#125;,
-    inversion: &#123; ar: 0.0, ai: 0.0, br: -1.0, bi: 0.0, cr: 1.0, ci: 0.0, dr: 0.0, di: 0.0 &#125;,
-    sct: &#123; ar: 1.0, ai: 0.0, br: 0.0, bi: 0.0, cr: 0.3, ci: 0.0, dr: 1.0, di: 0.0 &#125;,
-    general: &#123; ar: 0.8528, ai: 0.0, br: 0.4264, bi: 0.0, cr: 0.2132, ci: 0.0, dr: 1.2792, di: 0.0 &#125;
-&#125;;
-
-function updateFromSliders() &#123;
-    target.ar = state.ar = parseFloat(sliderRa.value); target.ai = state.ai = parseFloat(sliderIa.value);
-    target.br = state.br = parseFloat(sliderRb.value); target.bi = state.bi = parseFloat(sliderIb.value);
-    target.cr = state.cr = parseFloat(sliderRc.value); target.ci = state.ci = parseFloat(sliderIc.value);
-    target.dr = state.dr = parseFloat(sliderRd.value); target.di = state.di = parseFloat(sliderId.value);
-&#125;
-[sliderRa,sliderIa,sliderRb,sliderIb,sliderRc,sliderIc,sliderRd,sliderId].forEach(function(el)&#123;el.addEventListener(&quot;input&quot;,updateFromSliders)&#125;);
-function triggerPreset(p) &#123; target.ar=p.ar;target.ai=p.ai;target.br=p.br;target.bi=p.bi;target.cr=p.cr;target.ci=p.ci;target.dr=p.dr;target.di=p.di; &#125;
-document.getElementById(&quot;mobius-container&quot;).querySelector(&quot;.btn-id&quot;).addEventListener(&quot;click&quot;,function()&#123;triggerPreset(presets.identity)&#125;);
-document.getElementById(&quot;mobius-container&quot;).querySelector(&quot;.btn-trans&quot;).addEventListener(&quot;click&quot;,function()&#123;triggerPreset(presets.translation)&#125;);
-document.getElementById(&quot;mobius-container&quot;).querySelector(&quot;.btn-dil&quot;).addEventListener(&quot;click&quot;,function()&#123;triggerPreset(presets.dilatation)&#125;);
-document.getElementById(&quot;mobius-container&quot;).querySelector(&quot;.btn-inv&quot;).addEventListener(&quot;click&quot;,function()&#123;triggerPreset(presets.inversion)&#125;);
-document.getElementById(&quot;mobius-container&quot;).querySelector(&quot;.btn-sct&quot;).addEventListener(&quot;click&quot;,function()&#123;triggerPreset(presets.sct)&#125;);
-document.getElementById(&quot;mobius-container&quot;).querySelector(&quot;.btn-gen&quot;).addEventListener(&quot;click&quot;,function()&#123;triggerPreset(presets.general)&#125;);
-
-function formatComplex(r,i)&#123;var s=i&gt;=0?&quot;+&quot;:&quot;-&quot;;return &quot;(&quot;+r.toFixed(2)+s+Math.abs(i).toFixed(2)+&quot;i)&quot;&#125;
-function parseColor(css,fb)&#123;if(!css)return fb;var c=css.trim();if(c.startsWith(&quot;#&quot;))&#123;var h=c.substring(1);if(h.length===3)h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];return[parseInt(h.substring(0,2),16),parseInt(h.substring(2,4),16),parseInt(h.substring(4,6),16)]&#125;if(c.startsWith(&quot;rgb&quot;))&#123;var m=c.match(/\d+/g);if(m&amp;&amp;m.length&gt;=3)return[parseInt(m[0]),parseInt(m[1]),parseInt(m[2])]&#125;return fb&#125;
-
-var animationId;
-function draw()&#123;
-    if(!canvasLeft.ownerDocument.body.contains(canvasLeft))&#123;cancelAnimationFrame(animationId);return&#125;
-    var keys=[&quot;ar&quot;,&quot;ai&quot;,&quot;br&quot;,&quot;bi&quot;,&quot;cr&quot;,&quot;ci&quot;,&quot;dr&quot;,&quot;di&quot;];
-    keys.forEach(function(k)&#123;state[k]+=(target[k]-state[k])*0.12&#125;);
-    sliderRa.value=state.ar;valRa.textContent=state.ar.toFixed(2);
-    sliderIa.value=state.ai;valIa.textContent=state.ai.toFixed(2);
-    sliderRb.value=state.br;valRb.textContent=state.br.toFixed(2);
-    sliderIb.value=state.bi;valIb.textContent=state.bi.toFixed(2);
-    sliderRc.value=state.cr;valRc.textContent=state.cr.toFixed(2);
-    sliderIc.value=state.ci;valIc.textContent=state.ci.toFixed(2);
-    sliderRd.value=state.dr;val_rd.textContent=state.dr.toFixed(2);
-    sliderId.value=state.di;valId.textContent=state.di.toFixed(2);
-    hudFormula.textContent=&quot;w = [&quot;+formatComplex(state.ar,state.ai)+&quot;z + &quot;+formatComplex(state.br,state.bi)+&quot;] / [&quot;+formatComplex(state.cr,state.ci)+&quot;z + &quot;+formatComplex(state.dr,state.di)+&quot;]&quot;;
-    var detRe=(state.ar*state.dr-state.ai*state.di)-(state.br*state.cr-state.bi*state.ci);
-    var detIm=(state.ar*state.di+state.ai*state.dr)-(state.br*state.ci+state.bi*state.cr);
-    hudDet.textContent=detRe.toFixed(3)+(detIm&gt;=0?&quot; + &quot;:&quot; - &quot;)+Math.abs(detIm).toFixed(3)+&quot;i&quot;;
-
-    var bodyStyle=currentWindow.getComputedStyle(currentDoc.body);
-    var colorBg=bodyStyle.getPropertyValue('--background-primary').trim()||'#1e1e1e';
-    var colorBorder=bodyStyle.getPropertyValue('--background-modifier-border').trim()||'#333';
-    var colorText=bodyStyle.getPropertyValue('--text-normal').trim()||'#fff';
-    var colorMuted=bodyStyle.getPropertyValue('--text-muted').trim()||'#888';
-    var colorAccent=bodyStyle.getPropertyValue('--interactive-accent').trim()||'#07a';
-    var cBg=parseColor(colorBg,[25,25,25]),cGrid=parseColor(colorBorder,[55,55,55]);
-    var cText=parseColor(colorText,[230,230,230]),cAccent=parseColor(colorAccent,[0,122,204]);
-
-    // Left: z-plane grid
-    ctxLeft.fillStyle=colorBg;ctxLeft.fillRect(0,0,W,H);
-    ctxLeft.lineWidth=1;ctxLeft.strokeStyle=colorBorder;
-    for(var g=-3.0;g&lt;=3.0;g+=0.5)&#123;var pos=300+g*100;ctxLeft.beginPath();ctxLeft.moveTo(pos,0);ctxLeft.lineTo(pos,H);ctxLeft.stroke();ctxLeft.beginPath();ctxLeft.moveTo(0,pos);ctxLeft.lineTo(W,pos);ctxLeft.stroke()&#125;
-    ctxLeft.lineWidth=1.75;ctxLeft.strokeStyle=colorText;ctxLeft.beginPath();ctxLeft.moveTo(0,300);ctxLeft.lineTo(W,300);ctxLeft.stroke();ctxLeft.beginPath();ctxLeft.moveTo(250,0);ctxLeft.lineTo(250,H);ctxLeft.stroke();
-    ctxLeft.lineWidth=3.5;ctxLeft.strokeStyle=colorAccent;ctxLeft.beginPath();ctxLeft.arc(400,250,80,0,2*Math.PI);ctxLeft.stroke();
-    ctxLeft.fillStyle=colorMuted;ctxLeft.font=&quot;11px Consolas, monospace&quot;;ctxLeft.fillText(&quot;Re(z)&quot;,W-45,292);ctxLeft.fillText(&quot;Im(z)&quot;,308,18);
-
-    // Right: w-plane pullback via inverse Möbius
-    var imgData=ctxRight.createImageData(W,H),buf=imgData.data;
-    var ar=state.ar,ai=state.ai,br=state.br,bi=state.bi,cr=state.cr,ci=state.ci,dr=state.dr,di=state.di;
-    var idx=0;
-    for(var py=0;py&lt;H;py++)&#123;var wi=3.0-6.0*py/H;
-        for(var px=0;px&lt;W;px++)&#123;var wr=-3.0+6.0*px/W;
-            var numR=(dr*wr-di*wi)-br,numI=(dr*wi+di*wr)-bi;
-            var denR=ar-(cr*wr-ci*wi),denI=ai-(cr*wi+ci*wr);
-            var msq=denR*denR+denI*denI;
-            if(msq&lt;1e-6)&#123;buf[idx]=cBg[0];buf[idx+1]=cBg[1];buf[idx+2]=cBg[2];buf[idx+3]=255;idx+=4;continue&#125;
-            var zr=(numR*denR+numI*denI)/msq,zi=(numI*denR-numR*denI)/msq;
-            var dr2=zr-1.0,di2=zi-0.5,cd=Math.sqrt(dr2*dr2+di2*di2);
-            if(Math.abs(cd-0.8)&lt;0.038)&#123;buf[idx]=cAccent[0];buf[idx+1]=cAccent[1];buf[idx+2]=cAccent[2];buf[idx+3]=255&#125;
-            else if(Math.abs(zr)&lt;0.035||Math.abs(zi)&lt;0.035)&#123;buf[idx]=cText[0];buf[idx+1]=cText[1];buf[idx+2]=cText[2];buf[idx+3]=255&#125;
-            else&#123;var rr=zr-Math.round(zr*2)*0.5,ri=zi-Math.round(zi*2)*0.5;
-                if((zr&gt;=-3.05&amp;&amp;zr&lt;=3.05&amp;&amp;Math.abs(rr)&lt;0.02)||(zi&gt;=-3.05&amp;&amp;zi&lt;=3.05&amp;&amp;Math.abs(ri)&lt;0.02))&#123;buf[idx]=cGrid[0];buf[idx+1]=cGrid[1];buf[idx+2]=cGrid[2];buf[idx+3]=255&#125;
-                else&#123;buf[idx]=cBg[0];buf[idx+1]=cBg[1];buf[idx+2]=cBg[2];buf[idx+3]=255&#125;&#125;
-            idx+=4&#125;&#125;
-    ctxRight.putImageData(imgData,0,0);
-    ctxRight.fillStyle=colorMuted;ctxRight.font=&quot;11px Consolas, monospace&quot;;ctxRight.fillText(&quot;Re(w)&quot;,W-45,292);ctxRight.fillText(&quot;Im(w)&quot;,308,18);
-    animationId=requestAnimationFrame(draw);
-&#125;
-draw();
-</code></pre>
-<p>}, 50);<br />
-</script></p>
+    var hudFormula = document.getElementById("mobius-container").querySelector(".mobius-formula-hud");
+    var hudDet = document.getElementById("mobius-container").querySelector(".mobius-det-hud");
+    var sliderRa = document.getElementById("mobius-container").querySelector(".slide-ra"), valRa = document.getElementById("mobius-container").querySelector(".val-ra");
+    var sliderIa = document.getElementById("mobius-container").querySelector(".slide-ia"), valIa = document.getElementById("mobius-container").querySelector(".val-ia");
+    var sliderRb = document.getElementById("mobius-container").querySelector(".slide-rb"), valRb = document.getElementById("mobius-container").querySelector(".val-rb");
+    var sliderIb = document.getElementById("mobius-container").querySelector(".slide-ib"), valIb = document.getElementById("mobius-container").querySelector(".val-ib");
+    var sliderRc = document.getElementById("mobius-container").querySelector(".slide-rc"), valRc = document.getElementById("mobius-container").querySelector(".val-rc");
+    var sliderIc = document.getElementById("mobius-container").querySelector(".slide-ic"), valIc = document.getElementById("mobius-container").querySelector(".val-ic");
+    var sliderRd = document.getElementById("mobius-container").querySelector(".slide-rd"), val_rd = document.getElementById("mobius-container").querySelector(".val-rd");
+    var sliderId = document.getElementById("mobius-container").querySelector(".slide-id"), valId = document.getElementById("mobius-container").querySelector(".val-id");
+    var state = { ar: 1.0, ai: 0.0, br: 0.0, bi: 0.0, cr: 0.0, ci: 0.0, dr: 1.0, di: 0.0 };
+    var target = { ar: 1.0, ai: 0.0, br: 0.0, bi: 0.0, cr: 0.0, ci: 0.0, dr: 1.0, di: 0.0 };
+    var presets = {
+        identity: { ar: 1.0, ai: 0.0, br: 0.0, bi: 0.0, cr: 0.0, ci: 0.0, dr: 1.0, di: 0.0 },
+        translation: { ar: 1.0, ai: 0.0, br: 1.0, bi: 0.5, cr: 0.0, ci: 0.0, dr: 1.0, di: 0.0 },
+        dilatation: { ar: 1.2990, ai: 0.75, br: 0.0, bi: 0.0, cr: 0.0, ci: 0.0, dr: 0.5774, di: -0.3333 },
+        inversion: { ar: 0.0, ai: 0.0, br: -1.0, bi: 0.0, cr: 1.0, ci: 0.0, dr: 0.0, di: 0.0 },
+        sct: { ar: 1.0, ai: 0.0, br: 0.0, bi: 0.0, cr: 0.3, ci: 0.0, dr: 1.0, di: 0.0 },
+        general: { ar: 0.8528, ai: 0.0, br: 0.4264, bi: 0.0, cr: 0.2132, ci: 0.0, dr: 1.2792, di: 0.0 }
+    };
+    function updateFromSliders() {
+        target.ar = state.ar = parseFloat(sliderRa.value); target.ai = state.ai = parseFloat(sliderIa.value);
+        target.br = state.br = parseFloat(sliderRb.value); target.bi = state.bi = parseFloat(sliderIb.value);
+        target.cr = state.cr = parseFloat(sliderRc.value); target.ci = state.ci = parseFloat(sliderIc.value);
+        target.dr = state.dr = parseFloat(sliderRd.value); target.di = state.di = parseFloat(sliderId.value);
+    }
+    [sliderRa,sliderIa,sliderRb,sliderIb,sliderRc,sliderIc,sliderRd,sliderId].forEach(function(el){el.addEventListener("input",updateFromSliders)});
+    function triggerPreset(p) { target.ar=p.ar;target.ai=p.ai;target.br=p.br;target.bi=p.bi;target.cr=p.cr;target.ci=p.ci;target.dr=p.dr;target.di=p.di; }
+    document.getElementById("mobius-container").querySelector(".btn-id").addEventListener("click",function(){triggerPreset(presets.identity)});
+    document.getElementById("mobius-container").querySelector(".btn-trans").addEventListener("click",function(){triggerPreset(presets.translation)});
+    document.getElementById("mobius-container").querySelector(".btn-dil").addEventListener("click",function(){triggerPreset(presets.dilatation)});
+    document.getElementById("mobius-container").querySelector(".btn-inv").addEventListener("click",function(){triggerPreset(presets.inversion)});
+    document.getElementById("mobius-container").querySelector(".btn-sct").addEventListener("click",function(){triggerPreset(presets.sct)});
+    document.getElementById("mobius-container").querySelector(".btn-gen").addEventListener("click",function(){triggerPreset(presets.general)});
+    function formatComplex(r,i){var s=i>=0?"+":"-";return "("+r.toFixed(2)+s+Math.abs(i).toFixed(2)+"i)"}
+    function parseColor(css,fb){if(!css)return fb;var c=css.trim();if(c.startsWith("#")){var h=c.substring(1);if(h.length===3)h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];return[parseInt(h.substring(0,2),16),parseInt(h.substring(2,4),16),parseInt(h.substring(4,6),16)]}if(c.startsWith("rgb")){var m=c.match(/\d+/g);if(m&&m.length>=3)return[parseInt(m[0]),parseInt(m[1]),parseInt(m[2])]}return fb}
+    var animationId;
+    function draw(){
+        if(!canvasLeft.ownerDocument.body.contains(canvasLeft)){cancelAnimationFrame(animationId);return}
+        var keys=["ar","ai","br","bi","cr","ci","dr","di"];
+        keys.forEach(function(k){state[k]+=(target[k]-state[k])*0.12});
+        sliderRa.value=state.ar;valRa.textContent=state.ar.toFixed(2);
+        sliderIa.value=state.ai;valIa.textContent=state.ai.toFixed(2);
+        sliderRb.value=state.br;valRb.textContent=state.br.toFixed(2);
+        sliderIb.value=state.bi;valIb.textContent=state.bi.toFixed(2);
+        sliderRc.value=state.cr;valRc.textContent=state.cr.toFixed(2);
+        sliderIc.value=state.ci;valIc.textContent=state.ci.toFixed(2);
+        sliderRd.value=state.dr;val_rd.textContent=state.dr.toFixed(2);
+        sliderId.value=state.di;valId.textContent=state.di.toFixed(2);
+        hudFormula.textContent="w = ["+formatComplex(state.ar,state.ai)+"z + "+formatComplex(state.br,state.bi)+"] / ["+formatComplex(state.cr,state.ci)+"z + "+formatComplex(state.dr,state.di)+"]";
+        var detRe=(state.ar*state.dr-state.ai*state.di)-(state.br*state.cr-state.bi*state.ci);
+        var detIm=(state.ar*state.di+state.ai*state.dr)-(state.br*state.ci+state.bi*state.cr);
+        hudDet.textContent=detRe.toFixed(3)+(detIm>=0?" + ":" - ")+Math.abs(detIm).toFixed(3)+"i";
+        var bodyStyle=currentWindow.getComputedStyle(currentDoc.body);
+        var colorBg=bodyStyle.getPropertyValue('--background-primary').trim()||'#1e1e1e';
+        var colorBorder=bodyStyle.getPropertyValue('--background-modifier-border').trim()||'#333';
+        var colorText=bodyStyle.getPropertyValue('--text-normal').trim()||'#fff';
+        var colorMuted=bodyStyle.getPropertyValue('--text-muted').trim()||'#888';
+        var colorAccent=bodyStyle.getPropertyValue('--interactive-accent').trim()||'#07a';
+        var cBg=parseColor(colorBg,[25,25,25]),cGrid=parseColor(colorBorder,[55,55,55]);
+        var cText=parseColor(colorText,[230,230,230]),cAccent=parseColor(colorAccent,[0,122,204]);
+        // Left: z-plane grid
+        ctxLeft.fillStyle=colorBg;ctxLeft.fillRect(0,0,W,H);
+        ctxLeft.lineWidth=1;ctxLeft.strokeStyle=colorBorder;
+        for(var g=-3.0;g<=3.0;g+=0.5){var pos=300+g*100;ctxLeft.beginPath();ctxLeft.moveTo(pos,0);ctxLeft.lineTo(pos,H);ctxLeft.stroke();ctxLeft.beginPath();ctxLeft.moveTo(0,pos);ctxLeft.lineTo(W,pos);ctxLeft.stroke()}
+        ctxLeft.lineWidth=1.75;ctxLeft.strokeStyle=colorText;ctxLeft.beginPath();ctxLeft.moveTo(0,300);ctxLeft.lineTo(W,300);ctxLeft.stroke();ctxLeft.beginPath();ctxLeft.moveTo(250,0);ctxLeft.lineTo(250,H);ctxLeft.stroke();
+        ctxLeft.lineWidth=3.5;ctxLeft.strokeStyle=colorAccent;ctxLeft.beginPath();ctxLeft.arc(400,250,80,0,2*Math.PI);ctxLeft.stroke();
+        ctxLeft.fillStyle=colorMuted;ctxLeft.font="11px Consolas, monospace";ctxLeft.fillText("Re(z)",W-45,292);ctxLeft.fillText("Im(z)",308,18);
+        // Right: w-plane pullback via inverse Möbius
+        var imgData=ctxRight.createImageData(W,H),buf=imgData.data;
+        var ar=state.ar,ai=state.ai,br=state.br,bi=state.bi,cr=state.cr,ci=state.ci,dr=state.dr,di=state.di;
+        var idx=0;
+        for(var py=0;py<H;py++){var wi=3.0-6.0*py/H;
+            for(var px=0;px<W;px++){var wr=-3.0+6.0*px/W;
+                var numR=(dr*wr-di*wi)-br,numI=(dr*wi+di*wr)-bi;
+                var denR=ar-(cr*wr-ci*wi),denI=ai-(cr*wi+ci*wr);
+                var msq=denR*denR+denI*denI;
+                if(msq<1e-6){buf[idx]=cBg[0];buf[idx+1]=cBg[1];buf[idx+2]=cBg[2];buf[idx+3]=255;idx+=4;continue}
+                var zr=(numR*denR+numI*denI)/msq,zi=(numI*denR-numR*denI)/msq;
+                var dr2=zr-1.0,di2=zi-0.5,cd=Math.sqrt(dr2*dr2+di2*di2);
+                if(Math.abs(cd-0.8)<0.038){buf[idx]=cAccent[0];buf[idx+1]=cAccent[1];buf[idx+2]=cAccent[2];buf[idx+3]=255}
+                else if(Math.abs(zr)<0.035||Math.abs(zi)<0.035){buf[idx]=cText[0];buf[idx+1]=cText[1];buf[idx+2]=cText[2];buf[idx+3]=255}
+                else{var rr=zr-Math.round(zr*2)*0.5,ri=zi-Math.round(zi*2)*0.5;
+                    if((zr>=-3.05&&zr<=3.05&&Math.abs(rr)<0.02)||(zi>=-3.05&&zi<=3.05&&Math.abs(ri)<0.02)){buf[idx]=cGrid[0];buf[idx+1]=cGrid[1];buf[idx+2]=cGrid[2];buf[idx+3]=255}
+                    else{buf[idx]=cBg[0];buf[idx+1]=cBg[1];buf[idx+2]=cBg[2];buf[idx+3]=255}}
+                idx+=4}}
+        ctxRight.putImageData(imgData,0,0);
+        ctxRight.fillStyle=colorMuted;ctxRight.font="11px Consolas, monospace";ctxRight.fillText("Re(w)",W-45,292);ctxRight.fillText("Im(w)",308,18);
+        animationId=requestAnimationFrame(draw);
+    }
+    draw();
+}, 50);
+</script>
 <p>但 2d CFT 的真正威力在于<strong>局域的无穷维 Witt 代数</strong>——以及其中心扩张后得到的 Virasoro 代数。</p>
 <blockquote class="tip custom-block">
     <p class="custom-block-title">本章总结</p>
@@ -910,11 +916,11 @@ draw();
   </div>
     <nav id="article-nav" aria-label="Article navigation" data-aos="fade-up">
       <div class="article-nav-link-wrap left">
-            <img data-src="/images/my-banner.webp" data-sizes="auto" alt="Hello World" class="lazyload">
-        <a href="/2026/06/14/hello-world/" aria-label="前一篇: Hello World" title="前一篇: Hello World"></a>
+            <img data-src="/covers/眼镜.png" data-sizes="auto" alt="CFT 基础~Basics in conformal field theory" class="lazyload">
+        <a href="/2026/05/31/Basics%20in%20conformal%20field%20theory/" aria-label="前一篇: CFT 基础~Basics in conformal field theory" title="前一篇: CFT 基础~Basics in conformal field theory"></a>
         <div class="article-nav-caption">前一篇</div>
         <h3 class="article-nav-title">
-            Hello World
+            CFT 基础~Basics in conformal field theory
         </h3>
       </div>
     <div class="article-nav-link-wrap right">
@@ -949,10 +955,10 @@ draw();
       </div>
       <div>
         <span class="icon-brush"></span>
-        7.4k
+        26k
         &nbsp;|&nbsp;
         <span class="icon-coffee"></span>
-        00:40
+        02:18
       </div>
       <div>
         <span class="icon-eye"></span>
@@ -985,7 +991,7 @@ draw();
 <div class="sidebar-state">
   <div class="sidebar-state-article">
     <div>文章</div>
-    <div class="sidebar-state-number">3</div>
+    <div class="sidebar-state-number">4</div>
   </div>
   <div class="sidebar-state-category">
     <div>分类</div>
@@ -1108,7 +1114,7 @@ draw();
           description: "",
           stripContent: " 共形变换~Conformal transformation 大致来说，共形变换（conformal transformation）是两个空间之间保角但不一定保长的映射。形式化地，考虑可微映射 ϕ:U→V\phi: U \to Vϕ:U→V，其中 U,VU, VU,V 分别是流形 MMM 和 M′M&amp;#x27;M′ 的开子集。令 ggg 和 g′g&amp;#x27;g′ 分别为 MMM 和 M′M&amp;#x27;M′ 的度规张量。当拉回度规 ϕ∗g′\phi^* g&amp;#x27;ϕ∗g′ 满足以下条件时，称",
           date: "Sun May 31 2026 00:00:00 GMT+0800",
-          updated: "Mon Jun 15 2026 08:42:09 GMT+0800",
+          updated: "Mon Jun 15 2026 20:21:55 GMT+0800",
           cover: "/images/my-banner.webp",
         };
       </script>

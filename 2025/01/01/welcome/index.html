@@ -43,6 +43,21 @@
     
 <link rel="stylesheet" href="https://npm.webcache.cn/@reimujs/aos@0.1.2/dist/aos.css" integrity="sha384-GMRP93c6Hkz9JVKGAuRR3nTS7M07RwPgTFenXiosjq2VbVgvdDNcz1g6Mkj8AONa" crossorigin="anonymous">
 
+    <style>
+/* 块级公式容器 */
+.katex-display { position: relative; }
+/* 宽度限制仅作用于块级公式，不干扰行内公式 */
+.katex-display > .katex { width: calc(100% - 2px); }
+/* 公式内无多余内边距 */
+.katex-html { padding: 0 !important; }
+/* 带标签的公式不用 flex 布局，避免被等号切分的多个 .base 散开 */
+.katex-html:has(span.tag) { display: block !important; }
+/* 标签用绝对定位放在右侧 */
+.katex-display>.katex>.katex-html>.tag { position: absolute !important; right: 0; float: none !important; margin-left: 0 !important; }
+/* 公式基线上居中 */
+.katex-html .base { margin: 0 auto; }
+</style>
+
 <meta name="generator" content="Hexo 8.1.2"></head>
 
   <body>
@@ -158,7 +173,7 @@
 <div class="sidebar-state">
   <div class="sidebar-state-article">
     <div>文章</div>
-    <div class="sidebar-state-number">3</div>
+    <div class="sidebar-state-number">4</div>
   </div>
   <div class="sidebar-state-category">
     <div>分类</div>
@@ -299,7 +314,7 @@ c &amp; d
   </div>
     <nav id="article-nav" aria-label="Article navigation" data-aos="fade-up">
       <div class="article-nav-link-wrap left">
-            <img data-src="/images/my-banner.webp" data-sizes="auto" alt="共形变换~Conformal transformation" class="lazyload">
+            <img data-src="/covers/e982016b61bd10d42604fbbcd95751a6.png" data-sizes="auto" alt="共形变换~Conformal transformation" class="lazyload">
         <a href="/2026/05/31/Conformal%20Invariance/" aria-label="前一篇: 共形变换~Conformal transformation" title="前一篇: 共形变换~Conformal transformation"></a>
         <div class="article-nav-caption">前一篇</div>
         <h3 class="article-nav-title">
@@ -330,10 +345,10 @@ c &amp; d
       </div>
       <div>
         <span class="icon-brush"></span>
-        7.4k
+        26k
         &nbsp;|&nbsp;
         <span class="icon-coffee"></span>
-        00:40
+        02:18
       </div>
       <div>
         <span class="icon-eye"></span>
@@ -366,7 +381,7 @@ c &amp; d
 <div class="sidebar-state">
   <div class="sidebar-state-article">
     <div>文章</div>
-    <div class="sidebar-state-number">3</div>
+    <div class="sidebar-state-number">4</div>
   </div>
   <div class="sidebar-state-category">
     <div>分类</div>
